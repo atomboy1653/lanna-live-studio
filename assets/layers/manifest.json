@@ -1,0 +1,68 @@
+{
+  "width": 768,
+  "height": 1024,
+  "pivots": {
+    "body": [
+      384,
+      700
+    ],
+    "neck": [
+      384,
+      348
+    ],
+    "head": [
+      376,
+      246
+    ],
+    "eyeLeft": [
+      328,
+      252
+    ],
+    "eyeRight": [
+      412,
+      240
+    ],
+    "mouth": [
+      377,
+      311
+    ],
+    "earringLeft": [
+      313,
+      294
+    ],
+    "earringRight": [
+      464,
+      266
+    ],
+    "frontHairLeft": [
+      278,
+      200
+    ],
+    "frontHairRight": [
+      465,
+      200
+    ],
+    "backHair": [
+      384,
+      180
+    ]
+  },
+  "layers": [
+    "back_hair.png",
+    "body.png",
+    "head_base.png",
+    "eyes_sclera.png",
+    "eye_mask_left.png",
+    "eye_mask_right.png",
+    "pupil_left.png",
+    "pupil_right.png",
+    "eyes_closed.png",
+    "eyes_happy.png",
+    "eyes_sleepy.png",
+    "mouth_open.png",
+    "earring_left.png",
+    "earring_right.png",
+    "front_hair_left.png",
+    "front_hair_right.png"
+  ]
+}
