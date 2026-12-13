@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lanna Live Studio</title>
+  <script src="js/viewport-router.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-backdrop="teak">
+  <header class="topbar">
+    <h1 class="brand-title">Lanna Live Studio</h1>
+
+    <nav class="topbar-actions" aria-label="Tracking controls">
+      <div class="segmented" role="group" aria-label="Tracking mode">
+        <button type="button" class="seg-btn is-active" data-mode="cursor" aria-pressed="true">Cursor</button>
+        <button type="button" class="seg-btn" data-mode="webcam" aria-pressed="false">Webcam</button>
+        <button type="button" class="seg-btn" data-mode="idle" aria-pressed="false">Idle</button>
+      </div>
+
+      <button type="button" id="micToggle" class="action-btn" aria-pressed="false">Mic Lip-Sync</button>
+      <a href="mobile.html?view=mobile" class="action-btn nav-link">Mobile</a>
+      <button type="button" id="drawerToggle" class="action-btn" aria-expanded="true" aria-controls="controlDrawer">Controls</button>
+    </nav>
+  </header>
+
+  <main class="workspace">
+    <section class="stage-wrap" id="stageWrap" aria-label="Interactive character canvas">
+      <canvas id="stageCanvas"></canvas>
+      <p class="stage-status" id="stageStatus" role="status">Loading character layers...</p>
+    </section>
+
+    <aside class="drawer" id="controlDrawer" aria-label="Rig and physics controls">
+      <div class="drawer-header">
+        <h2 class="group-title">Settings</h2>
+        <button type="button" id="resetSettings" class="action-btn">Reset</button>
+      </div>
+      <div class="drawer-scroll">
+        <section class="panel-group">
+          <h2 class="group-title">Expression</h2>
+          <div class="btn-grid" id="expressionGrid" role="group" aria-label="Expression presets">
+            <button type="button" class="choice-btn is-active" data-exp="neutral" aria-pressed="true">Neutral</button>
+            <button type="button" class="choice-btn" data-exp="smile" aria-pressed="false">Smile</button>
+            <button type="button" class="choice-btn" data-exp="shy" aria-pressed="false">Shy</button>
+            <button type="button" class="choice-btn" data-exp="sleepy" aria-pressed="false">Sleepy</button>
+            <button type="button" class="choice-btn" data-exp="talk" aria-pressed="false">Talk</button>
+          </div>
+        </section>
+
+        <section class="panel-group">
+          <h2 class="group-title">Motion &amp; Physics</h2>
+          <div class="slider-list">
+            <label class="slider-row">
+              <span class="slider-head">
+                <span>Hair physics</span>
+                <span class="num-val" id="valHairPhysics">1.00</span>
+              </span>
+              <input type="range" id="ctrlHairPhysics" min="0" max="1.6" step="0.05" value="1.0">
+            </label>
+
+            <label class="slider-row">
+              <span class="slider-head">
+                <span>Breathing</span>
+                <span class="num-val" id="valBreathing">1.00</span>
+              </span>
+              <input type="range" id="ctrlBreathing" min="0" max="1.6" step="0.05" value="1.0">
+            </label>
+
+            <label class="slider-row">
+              <span class="slider-head">
+                <span>Tracking depth</span>
+                <span class="num-val" id="valDepth">1.00</span>
+              </span>
+              <input type="range" id="ctrlDepth" min="0" max="1.4" step="0.05" value="1.0">
+            </label>
+
+            <label class="slider-row">
+              <span class="slider-head">
+                <span>Ambient breeze</span>
+                <span class="num-val" id="valBreeze">0.35</span>
+              </span>
+              <input type="range" id="ctrlBreeze" min="0" max="1.2" step="0.05" value="0.35">
+            </label>
+
+            <label class="slider-row">
+              <span class="slider-head">
+                <span>Explode layers</span>
+                <span class="num-val" id="valExplode">0%</span>
+              </span>
+              <input type="range" id="ctrlExplode" min="0" max="1" step="0.01" value="0">
+            </label>
+          </div>
+        </section>
+
+        <section class="panel-group">
+          <h2 class="group-title">Backdrop</h2>
+          <div class="btn-grid btn-grid-2" id="backdropGrid" role="group" aria-label="Stage backdrop">
+            <button type="button" class="choice-btn is-active" data-backdrop="teak" aria-pressed="true">Teak Dark</button>
+            <button type="button" class="choice-btn" data-backdrop="ivory" aria-pressed="false">Warm Ivory</button>
+            <button type="button" class="choice-btn" data-backdrop="checker" aria-pressed="false">Transparent</button>
+            <button type="button" class="choice-btn" data-backdrop="chroma" aria-pressed="false">Chroma Green</button>
+          </div>
+        </section>
+
+        <section class="panel-group">
+          <div class="group-head-row">
+            <h2 class="group-title">Separated Layers</h2>
+            <label class="inline-toggle">
+              <input type="checkbox" id="ctrlShowMesh">
+              <span>Show 2D mesh</span>
+            </label>
+          </div>
+          <div class="layer-toggles" id="layerToggles"></div>
+        </section>
+
+        <section class="panel-group">
+          <h2 class="group-title">Telemetry</h2>
+          <dl class="telemetry-grid">
+            <div class="tel-item">
+              <dt>Head X</dt>
+              <dd id="telX">0.0</dd>
+            </div>
+            <div class="tel-item">
+              <dt>Head Y</dt>
+              <dd id="telY">0.0</dd>
+            </div>
+            <div class="tel-item">
+              <dt>Head Z</dt>
+              <dd id="telZ">0.0</dd>
+            </div>
+            <div class="tel-item">
+              <dt>FPS</dt>
+              <dd id="telFps">60</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+    </aside>
+  </main>
+
+  <script defer src="js/physics.js"></script>
+  <script defer src="js/rig.js"></script>
+  <script defer src="js/renderer.js"></script>
+  <script defer src="js/tracking.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

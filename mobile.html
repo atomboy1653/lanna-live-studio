@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Lanna Live Studio</title>
+  <script src="js/viewport-router.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body data-backdrop="teak">
+  <header class="m-topbar">
+    <div class="m-brand-row">
+      <h1 class="m-title">Lanna Live</h1>
+      <a href="index.html?view=desktop" class="m-pill-btn">Desktop</a>
+    </div>
+
+    <nav class="m-mode-row" aria-label="Tracking mode">
+      <div class="m-segmented" role="group" aria-label="Tracking mode">
+        <button type="button" class="m-seg-btn is-active" data-mode="cursor" aria-pressed="true">Touch</button>
+        <button type="button" class="m-seg-btn" data-mode="tilt" aria-pressed="false">Tilt</button>
+        <button type="button" class="m-seg-btn" data-mode="webcam" aria-pressed="false">Cam</button>
+        <button type="button" class="m-seg-btn" data-mode="idle" aria-pressed="false">Idle</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="m-stage-wrap" id="mStageWrap" aria-label="Interactive character canvas">
+    <canvas id="mStageCanvas"></canvas>
+    <p class="m-status" id="mStatus" role="status">Loading character layers...</p>
+  </main>
+
+  <footer class="m-dock" id="mDock">
+    <div class="m-exp-row" id="mExpGrid" role="group" aria-label="Expression presets">
+      <button type="button" class="m-chip is-active" data-exp="neutral" aria-pressed="true">Neutral</button>
+      <button type="button" class="m-chip" data-exp="smile" aria-pressed="false">Smile</button>
+      <button type="button" class="m-chip" data-exp="shy" aria-pressed="false">Shy</button>
+      <button type="button" class="m-chip" data-exp="sleepy" aria-pressed="false">Sleepy</button>
+      <button type="button" class="m-chip" data-exp="talk" aria-pressed="false">Talk</button>
+    </div>
+
+    <div class="m-dock-actions">
+      <button type="button" id="mSheetOpen" class="m-action-btn m-action-primary" aria-expanded="false" aria-controls="mSheet">Settings</button>
+      <button type="button" id="mResetQuick" class="m-action-btn">Reset</button>
+    </div>
+  </footer>
+
+  <div class="m-sheet-scrim" id="mSheetScrim" hidden></div>
+
+  <aside class="m-sheet" id="mSheet" aria-label="Studio settings" aria-hidden="true">
+    <div class="m-sheet-header">
+      <h2 class="m-sheet-title">Settings</h2>
+      <div class="m-sheet-head-actions">
+        <button type="button" id="mResetSheet" class="m-action-btn">Reset</button>
+        <button type="button" id="mSheetClose" class="m-action-btn m-action-primary">Done</button>
+      </div>
+    </div>
+
+    <div class="m-sheet-scroll">
+      <section class="m-group">
+        <h2 class="m-group-title">Audio &amp; Mesh</h2>
+        <div class="m-grid-2">
+          <button type="button" id="mMicToggle" class="m-action-btn" aria-pressed="false">Mic Lip-Sync</button>
+          <label class="m-check-btn">
+            <input type="checkbox" id="mShowMesh">
+            <span>Show 2D mesh</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="m-group">
+        <h2 class="m-group-title">Motion &amp; Physics</h2>
+        <div class="m-sliders">
+          <label class="m-slider-row">
+            <span class="m-slider-head">
+              <span>Hair physics</span>
+              <span class="m-num" id="mValHairPhysics">1.00</span>
+            </span>
+            <input type="range" id="mCtrlHairPhysics" min="0" max="1.6" step="0.05" value="1.0">
+          </label>
+
+          <label class="m-slider-row">
+            <span class="m-slider-head">
+              <span>Breathing</span>
+              <span class="m-num" id="mValBreathing">1.00</span>
+            </span>
+            <input type="range" id="mCtrlBreathing" min="0" max="1.6" step="0.05" value="1.0">
+          </label>
+
+          <label class="m-slider-row">
+            <span class="m-slider-head">
+              <span>Tracking depth</span>
+              <span class="m-num" id="mValDepth">1.00</span>
+            </span>
+            <input type="range" id="mCtrlDepth" min="0" max="1.4" step="0.05" value="1.0">
+          </label>
+
+          <label class="m-slider-row">
+            <span class="m-slider-head">
+              <span>Ambient breeze</span>
+              <span class="m-num" id="mValBreeze">0.35</span>
+            </span>
+            <input type="range" id="mCtrlBreeze" min="0" max="1.2" step="0.05" value="0.35">
+          </label>
+
+          <label class="m-slider-row">
+            <span class="m-slider-head">
+              <span>Explode layers</span>
+              <span class="m-num" id="mValExplode">0%</span>
+            </span>
+            <input type="range" id="mCtrlExplode" min="0" max="1" step="0.01" value="0">
+          </label>
+        </div>
+      </section>
+
+      <section class="m-group">
+        <h2 class="m-group-title">Backdrop</h2>
+        <div class="m-grid-2" id="mBackdropGrid" role="group" aria-label="Stage backdrop">
+          <button type="button" class="m-chip is-active" data-backdrop="teak" aria-pressed="true">Teak Dark</button>
+          <button type="button" class="m-chip" data-backdrop="ivory" aria-pressed="false">Warm Ivory</button>
+          <button type="button" class="m-chip" data-backdrop="checker" aria-pressed="false">Transparent</button>
+          <button type="button" class="m-chip" data-backdrop="chroma" aria-pressed="false">Chroma Green</button>
+        </div>
+      </section>
+
+      <section class="m-group">
+        <h2 class="m-group-title">Separated Layers</h2>
+        <div class="m-layer-grid" id="mLayerToggles"></div>
+      </section>
+
+      <section class="m-group">
+        <h2 class="m-group-title">Telemetry</h2>
+        <dl class="m-telemetry">
+          <div class="m-tel-item">
+            <dt>Head X</dt>
+            <dd id="mTelX">0.0</dd>
+          </div>
+          <div class="m-tel-item">
+            <dt>Head Y</dt>
+            <dd id="mTelY">0.0</dd>
+          </div>
+          <div class="m-tel-item">
+            <dt>Head Z</dt>
+            <dd id="mTelZ">0.0</dd>
+          </div>
+          <div class="m-tel-item">
+            <dt>FPS</dt>
+            <dd id="mTelFps">60</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </aside>
+
+  <script defer src="js/physics.js"></script>
+  <script defer src="js/rig.js"></script>
+  <script defer src="js/renderer.js"></script>
+  <script defer src="js/tracking.js"></script>
+  <script defer src="js/mobile-app.js"></script>
+</body>
+</html>
